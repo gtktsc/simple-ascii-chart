@@ -1,7 +1,7 @@
 {
   "name": "simple-ascii-chart",
   "version": "6.0.0",
-  "description": "Simple ascii chart generator",
+  "description": "ASCII charts for the terminal in JavaScript and TypeScript: line, bar, candlestick, heatmap and sparkline plots with zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -56,16 +56,28 @@
   },
   "keywords": [
     "ascii",
-    "js",
-    "ts",
+    "ascii-chart",
     "chart",
-    "line chart",
-    "bar chart",
-    "candlestick chart",
+    "plot",
+    "terminal",
+    "terminal-chart",
+    "console",
+    "cli",
+    "text-chart",
+    "line-chart",
+    "bar-chart",
+    "candlestick",
     "ohlc",
-    "plot"
+    "heatmap",
+    "sparkline",
+    "histogram",
+    "braille",
+    "typescript",
+    "nodejs",
+    "zero-dependency"
   ],
-  "author": "gtktsc",
+  "author": "Bartosz Gryta (https://gtktsc.com)",
+  "funding": "https://buymeacoffee.com/gtktsc",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -74,7 +86,7 @@
   "bugs": {
     "url": "https://github.com/gtktsc/simple-ascii-chart/issues"
   },
-  "homepage": "https://github.com/gtktsc/simple-ascii-chart#readme",
+  "homepage": "https://simple-ascii-chart.gtktsc.com",
   "files": [
     "dist/**/*"
   ]

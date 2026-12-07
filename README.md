@@ -1,13 +1,31 @@
 # Simple ASCII Chart
 
 [![npm version](https://img.shields.io/npm/v/simple-ascii-chart)](https://www.npmjs.com/package/simple-ascii-chart)
+[![npm downloads](https://img.shields.io/npm/dm/simple-ascii-chart)](https://www.npmjs.com/package/simple-ascii-chart)
 [![license](https://img.shields.io/npm/l/simple-ascii-chart)](./LICENSE)
 [![bundle size](https://img.shields.io/bundlejs/size/simple-ascii-chart)](https://bundlejs.com/?q=simple-ascii-chart)
 [![coverage](https://img.shields.io/codecov/c/github/gtktsc/simple-ascii-chart)](https://codecov.io/gh/gtktsc/simple-ascii-chart)
 
-`simple-ascii-chart` is a dependency-free TypeScript library for terminal charts. It renders line, point, bar, candlestick, heatmap, and compact sparkline output for command-line tools, logs, tests, API responses, and text dashboards.
+`simple-ascii-chart` draws ASCII charts in the terminal from JavaScript or TypeScript, with no dependencies. It renders line, point, bar, candlestick, heatmap, and compact sparkline output for command-line tools, logs, tests, API responses, and text dashboards.
 
-- [Documentation and playground](https://simple-ascii-chart.vercel.app/)
+```text
+Requests
+ ▲
+8┤                            ┏━
+ │                            ┃
+ │                            ┃
+ │                            ┃
+5┤         ┏━━━━━━━━┓         ┃
+ │         ┃        ┃         ┃
+ │         ┃        ┃         ┃
+3┤         ┃        ┗━━━━━━━━━┛
+ │         ┃
+2┤━━━━━━━━━┛
+ └┬─────────┬────────┬─────────┬▶
+  0         1        2         3
+```
+
+- [Documentation](https://simple-ascii-chart.gtktsc.com/documentation), [examples](https://simple-ascii-chart.gtktsc.com/examples) and [playground](https://simple-ascii-chart.gtktsc.com/playground)
 - [npm package](https://www.npmjs.com/package/simple-ascii-chart)
 - [CLI package](https://www.npmjs.com/package/simple-ascii-chart-cli)
 
@@ -50,6 +68,8 @@ const output = plot(
 console.log(output);
 ```
 
+This prints the chart shown at the top of this README, in cyan.
+
 The default export is also `plot`:
 
 ```typescript
@@ -75,7 +95,7 @@ const { plot } = require('simple-ascii-chart');
 | `histogram(values, options?)` | Histogram binning. This helper returns data for `plot`; it does not render text.                                                  |
 
 This README includes the complete `6.0.0` option reference. The
-[documentation site](https://simple-ascii-chart.vercel.app/documentation) adds versioned,
+[documentation site](https://simple-ascii-chart.gtktsc.com/documentation) adds versioned,
 executable output examples and a playground.
 
 ## Reference index
@@ -1170,9 +1190,20 @@ npm run check-exports
 
 Executable examples and snapshots cover every public renderer backend, configurable option surface, and closed variant.
 
+## Related projects
+
+- [simple-ascii-chart-cli](https://www.npmjs.com/package/simple-ascii-chart-cli): the same charts from the command line, including live charts from stdin.
+- [run-chart](https://run-chart.gtktsc.com): measures the CPU and memory of a command and prints terminal charts.
+- [simple-csv-tools](https://simple-csv-tools.gtktsc.com): csvkit-style CSV command-line tools and a typed API for Node.js.
+- [More projects by the author](https://gtktsc.com/en/projects).
+
 ## Contributing
 
 Contributions are welcome. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull request guidance, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
+
+## Support
+
+If this project helps you, consider [buying me a coffee](https://buymeacoffee.com/gtktsc).
 
 ## License
 
