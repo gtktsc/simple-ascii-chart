@@ -1,6 +1,6 @@
 {
   "name": "simple-ascii-chart",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "ASCII charts for the terminal in JavaScript and TypeScript: line, bar, candlestick, heatmap and sparkline plots with zero dependencies.",
   "type": "module",
   "main": "./dist/index.cjs",
