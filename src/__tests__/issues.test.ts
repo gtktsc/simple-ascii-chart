@@ -1,6 +1,17 @@
-import { plot } from '@ascii-chart';
+import { plot, renderChart } from '@ascii-chart';
 
 const renderedRows = (chart: string) => chart.split('\n').filter(Boolean);
+
+const withGlobalProcess = <T>(value: object | undefined, run: () => T): T => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'process') as PropertyDescriptor;
+  if (value) Object.defineProperty(globalThis, 'process', { configurable: true, value });
+  else delete (globalThis as { process?: unknown }).process;
+  try {
+    return run();
+  } finally {
+    Object.defineProperty(globalThis, 'process', descriptor);
+  }
+};
 
 describe('issue regressions', () => {
   it('renders empty, singleton, and constant series without crashing', () => {
@@ -204,5 +215,30 @@ describe('issue regressions', () => {
     );
 
     expect(chart).toContain('time');
+  });
+
+  it.each([
+    ['no process global', undefined],
+    ['a process global without stdout', {}],
+    ['a process global with an empty stdout', { stdout: {} }],
+  ])('renders with %s and falls back to 80 terminal columns', (_, runtimeProcess) => {
+    const data: [number, number][] = [
+      [1, 1],
+      [2, 4],
+      [3, 2],
+    ];
+    const render = () => [
+      plot(data, { width: 8, height: 4 }),
+      plot(data, { width: 'auto', height: 4, legend: { position: 'auto', series: 'A' } }),
+      renderChart({
+        width: 'auto',
+        series: [{ id: 'a', name: 'A', data }],
+        legend: { position: 'auto' },
+      }),
+    ];
+    const expected = withGlobalProcess({ stdout: { columns: 80 } }, render);
+
+    expect(withGlobalProcess(runtimeProcess, render)).toEqual(expected);
+    expect(withGlobalProcess({ stdout: { columns: 60 } }, render)).not.toEqual(expected);
   });
 });

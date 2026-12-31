@@ -19,10 +19,11 @@ export const resolveTerminalColumns = (columns: number | undefined): number =>
     : FALLBACK_TERMINAL_COLUMNS;
 
 /**
- * Returns terminal columns.
+ * Returns terminal columns, or the fallback where no `process.stdout` exists (browsers).
  * @returns {number} - Computed result.
  */
-export const getTerminalColumns = (): number => resolveTerminalColumns(process.stdout.columns);
+export const getTerminalColumns = (): number =>
+  resolveTerminalColumns(globalThis.process?.stdout?.columns);
 
 /**
  * Resolves aspect height.
